@@ -77,6 +77,22 @@ class ViewerStateTests(unittest.TestCase):
         self.assertEqual(submitted["generation"], 4)
         self.assertEqual(submitted["video"], "clip.mp4")
         self.assertEqual(submitted["model_id"], "sapoepsilon-yolo11s")
+        self.assertFalse(submitted["download"])
+
+    def test_download_button_explicitly_fetches_current_selection(self):
+        viewer = self.invalid_selection_viewer()
+        viewer._settings = Mock(return_value={"conf": 0.25, "imgsz": 640, "device": "cpu"})
+        viewer.model_var, viewer.model_note_var = Mock(), Mock()
+        viewer.model_var.get.return_value = "sapoepsilon-yolo11s"
+        viewer.args = types.SimpleNamespace(weights_dir=Path("/actual/cache"))
+        viewer.loading = False
+        viewer._download_model()
+        submitted = viewer.worker.submit.call_args.args[0]
+        self.assertTrue(submitted["download"])
+        self.assertEqual(submitted["weights_dir"], "/actual/cache")
+        calls = viewer.worker.submit.call_count
+        viewer._download_model()
+        self.assertEqual(viewer.worker.submit.call_count, calls)
 
     def test_fixing_controls_after_error_can_reload(self):
         viewer = VideoViewer.__new__(VideoViewer)
@@ -90,11 +106,14 @@ class ViewerStateTests(unittest.TestCase):
     def test_settings_are_disabled_only_during_loading(self):
         viewer = VideoViewer.__new__(VideoViewer)
         viewer.settings_widgets = [Mock(), Mock(), Mock()]
+        viewer.download_button = Mock()
         viewer._enable_settings(False)
         for widget in viewer.settings_widgets:
             widget.configure.assert_called_with(state="disabled")
+        viewer.download_button.configure.assert_called_with(state="disabled")
         viewer._enable_settings(True)
         viewer.settings_widgets[0].configure.assert_called_with(state="normal")
+        viewer.download_button.configure.assert_called_with(state="normal")
         for widget in viewer.settings_widgets[1:]:
             widget.configure.assert_called_with(state="readonly")
 

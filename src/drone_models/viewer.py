@@ -114,8 +114,10 @@ class VideoViewer:
         self.video_combo.grid(row=1, column=1, sticky="ew", padx=(15, 10), pady=(5, 0))
         self.video_combo.bind("<<ComboboxSelected>>", self._load_selection)
         ttk.Button(selectors, text="Open video…", command=self._browse).grid(row=1, column=2, pady=(5, 0))
+        self.download_button = ttk.Button(selectors, text="Download model", command=self._download_model)
+        self.download_button.grid(row=1, column=3, padx=(10, 0), pady=(5, 0))
         ttk.Label(selectors, textvariable=self.model_note_var, style="Muted.TLabel").grid(
-            row=2, column=0, columnspan=3, sticky="w", pady=(6, 0))
+            row=2, column=0, columnspan=4, sticky="w", pady=(6, 0))
 
         settings = ttk.Frame(body)
         settings.grid(row=3, column=0, sticky="ew", pady=(14, 12))
@@ -216,7 +218,11 @@ class VideoViewer:
             raise ValueError("Confidence must be between 0 and 1.")
         return {"conf": confidence, "imgsz": int(self.size_var.get()), "device": self.device_var.get()}
 
-    def _load_selection(self, event=None):
+    def _download_model(self):
+        if not self.loading:
+            self._load_selection(download=True)
+
+    def _load_selection(self, event=None, *, download=False):
         # Stop the previous session even when the new controls contain an error.
         self._send("pause")
         if self.settings_timer:
@@ -242,11 +248,12 @@ class VideoViewer:
             self.status_var.set(str(error))
             return
         self.model_note_var.set(f"{spec['architecture']}  ·  {spec['size_bytes']/1_000_000:.2f} MB  ·  {spec['license']}")
-        self.status_var.set(f"Loading {spec['id']} and {video.name}…")
+        self.status_var.set(f"{'Downloading' if download else 'Loading'} {spec['id']} and {video.name}…")
         self.loading = True
         self._enable_settings(False)
         self.worker.submit({"kind": "load", "generation": self.generation, "video": str(video),
-                            "model_id": spec["id"], "weights_dir": str(self.args.weights_dir), **settings})
+                            "model_id": spec["id"], "weights_dir": str(self.args.weights_dir),
+                            "download": download, **settings})
 
     def _send(self, kind, **values):
         self.worker.submit({"kind": kind, "generation": self.generation, **values})
@@ -257,6 +264,7 @@ class VideoViewer:
             widget.configure(state=state)
 
     def _enable_settings(self, enabled):
+        self.download_button.configure(state="normal" if enabled else "disabled")
         for index, widget in enumerate(self.settings_widgets):
             state = ("normal" if index == 0 else "readonly") if enabled else "disabled"
             widget.configure(state=state)

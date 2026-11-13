@@ -2,15 +2,18 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shlex
+import ssl
 import sys
 import tempfile
 import types
 import unittest
 from unittest.mock import patch
+from urllib.error import URLError
 
 from drone_models import ModelError, get_model_spec, load_catalog, load_model
 from drone_models.__main__ import main
-from drone_models.weights import fetch_weights, verify_weights
+from drone_models.weights import download_context, fetch_command, fetch_weights, verify_weights
 
 
 class ModelCollectionTests(unittest.TestCase):
@@ -86,8 +89,39 @@ class ModelCollectionTests(unittest.TestCase):
         self.assertFalse(list(self.directory.glob("*.part")))
 
     def test_missing_checkpoint_produces_fetch_instruction(self):
-        with self.assertRaisesRegex(ModelError, "drone_models fetch"):
+        with self.assertRaisesRegex(ModelError, "Click Download model") as raised:
             verify_weights(self.spec, self.directory)
+        self.assertIn(fetch_command(self.spec, self.directory), str(raised.exception))
+
+    def test_recovery_command_uses_current_python_and_actual_cache(self):
+        command = shlex.split(fetch_command(self.spec, self.directory / "space dir", force=True))
+        self.assertEqual(command[0], sys.executable)
+        self.assertEqual(Path(command[1]), Path(__file__).resolve().parents[1] / "run_models.py")
+        self.assertEqual(command[2:4], ["fetch", self.spec["id"]])
+        self.assertEqual(command[command.index("--weights-dir") + 1], str((self.directory / "space dir").resolve()))
+        self.assertEqual(command[-1], "--force")
+
+    def test_download_adds_ca_roots_without_disabling_verification(self):
+        fake_context = types.SimpleNamespace(load_verify_locations=unittest.mock.Mock())
+        fake_certifi = types.SimpleNamespace(where=lambda: "/trusted/roots.pem")
+        with patch("drone_models.weights.ssl.create_default_context", return_value=fake_context), patch.dict(sys.modules, certifi=fake_certifi):
+            self.assertIs(download_context(), fake_context)
+        fake_context.load_verify_locations.assert_called_once_with(cafile="/trusted/roots.pem")
+        real_context = download_context()
+        self.assertEqual(real_context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(real_context.check_hostname)
+
+    def test_network_failure_retains_reason_and_cleans_temporary_file(self):
+        with patch("drone_models.weights.urlopen", side_effect=URLError("offline test")):
+            with self.assertRaisesRegex(ModelError, "offline test"):
+                fetch_weights(self.spec, self.directory)
+        self.assertFalse(list(self.directory.iterdir()))
+
+    def test_certificate_failure_offers_verified_ca_recovery(self):
+        error = URLError(ssl.SSLCertVerificationError("certificate verify failed"))
+        with patch("drone_models.weights.urlopen", side_effect=error):
+            with self.assertRaisesRegex(ModelError, "pip install --upgrade certifi"):
+                fetch_weights(self.spec, self.directory)
 
     def load_fake(self, names, task="detect"):
         fake = types.SimpleNamespace(names=names, task=task)

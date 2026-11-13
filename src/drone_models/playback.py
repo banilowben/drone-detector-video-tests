@@ -64,6 +64,19 @@ def _default_loader(model_id, weights_dir):
     return load_model(model_id, weights_dir=weights_dir)
 
 
+def _default_weights_fetcher(model_id, weights_dir):
+    """Explicitly fetch one model, repairing a bad cache only after validation."""
+    from .catalog import ModelError, get_model_spec
+    from .weights import fetch_weights, verify_weights, weight_path
+    spec = get_model_spec(model_id)
+    try:
+        return verify_weights(spec, weights_dir)
+    except ModelError:
+        # A valid cache is never downloaded again. A corrupt existing file is
+        # retained until fetch_weights has verified its atomic replacement.
+        return fetch_weights(spec, weights_dir, force=weight_path(spec, weights_dir).exists())
+
+
 def _draw_predictions(frame, detections):
     import cv2
     image = frame.copy()
@@ -100,7 +113,8 @@ class PlaybackWorker:
     potentially busy inference call on the UI thread.
     """
 
-    def __init__(self, *, model_loader=None, capture_factory=None, renderer=None):
+    def __init__(self, *, model_loader=None, capture_factory=None, renderer=None,
+                 weights_fetcher=None):
         self.events = EventMailbox()
         self._commands = queue.Queue()
         self._stop = threading.Event()
@@ -108,6 +122,7 @@ class PlaybackWorker:
         self._requested_generation = 0
         self._generation = 0
         self._loader = model_loader or _default_loader
+        self._weights_fetcher = weights_fetcher or _default_weights_fetcher
         self._capture_factory = capture_factory or _default_capture
         self._renderer = renderer or _draw_predictions
         self._capture = None
@@ -222,9 +237,18 @@ class PlaybackWorker:
             if not self._is_current():
                 return
             self._configure(command)
-            self._emit("status", message="Loading model and video…")
             self._model_id = command["model_id"]
             self._weights_dir = command.get("weights_dir")
+            if not self._is_current():
+                self._release()
+                return
+            if command.get("download") is True:
+                self._emit("status", message="Downloading and verifying selected model…")
+                self._weights_fetcher(self._model_id, self._weights_dir)
+                if not self._is_current():
+                    self._release()
+                    return
+            self._emit("status", message="Loading model and video…")
             self._model = self._loader(self._model_id, self._weights_dir)
             if not self._is_current():
                 self._release()

@@ -1,11 +1,15 @@
 """Controller tests use injected stand-ins, requiring no ML or display server."""
 import queue
+from pathlib import Path
 import threading
 import time
 import types
 import unittest
+import tempfile
+from unittest.mock import patch
 
-from drone_models.playback import EventMailbox, PlaybackWorker
+from drone_models.catalog import ModelError
+from drone_models.playback import EventMailbox, PlaybackWorker, _default_weights_fetcher
 
 
 class FakeFrame:
@@ -77,13 +81,14 @@ class FakeModel:
 
 
 class PlaybackTests(unittest.TestCase):
-    def worker(self, *, model=None, capture=None, loader=None):
+    def worker(self, *, model=None, capture=None, loader=None, fetcher=None):
         model = model or FakeModel()
         capture = capture or FakeCapture()
         worker = PlaybackWorker(
             model_loader=loader or (lambda model_id, weights_dir: model),
             capture_factory=lambda path: capture,
             renderer=lambda frame, detections: FakeFrame((frame.value, len(detections))),
+            weights_fetcher=fetcher,
         )
         self.addCleanup(self.stop, worker)
         return worker, model, capture
@@ -241,6 +246,99 @@ class PlaybackTests(unittest.TestCase):
         worker._thread.join(timeout=2)
         self.assertFalse(worker._thread.is_alive())
         self.assertTrue(capture.released)
+
+    def test_ordinary_load_never_downloads(self):
+        fetches = []
+        worker, _, _ = self.worker(fetcher=lambda *args: fetches.append(args))
+        self.load(worker)
+        self.assertEqual(fetches, [])
+
+    def test_explicit_download_precedes_loader_and_preserves_cache_path(self):
+        calls = []
+        def fetcher(model_id, weights_dir):
+            calls.append(("fetch", model_id, weights_dir))
+        def loader(model_id, weights_dir):
+            calls.append(("load", model_id, weights_dir))
+            return FakeModel()
+        worker, _, _ = self.worker(loader=loader, fetcher=fetcher)
+        worker.submit({"kind": "load", "generation": 1, "video": "clip.mp4",
+                       "model_id": "chosen-drone", "weights_dir": "/chosen/cache",
+                       "download": True})
+        statuses = []
+        while True:
+            event = worker.events.get(timeout=3)
+            if event["kind"] == "error":
+                self.fail(event["message"])
+            if event["kind"] == "status":
+                statuses.append(event["message"])
+            if event["kind"] == "frame":
+                break
+        self.assertEqual(calls, [("fetch", "chosen-drone", "/chosen/cache"),
+                                 ("load", "chosen-drone", "/chosen/cache")])
+        self.assertEqual(statuses[0], "Downloading and verifying selected model…")
+
+    def test_failed_explicit_fetch_does_not_load_model(self):
+        loads = []
+        def fetcher(model_id, weights_dir):
+            raise ModelError("Download checksum failed")
+        worker, _, _ = self.worker(fetcher=fetcher,
+                                   loader=lambda *args: loads.append(args))
+        worker.submit({"kind": "load", "generation": 1, "model_id": "test",
+                       "video": "clip.mp4", "download": True})
+        error = self.event(worker, "error")
+        self.assertIn("Download checksum failed", error["message"])
+        self.assertEqual(loads, [])
+
+    def test_superseded_download_does_not_load_old_model(self):
+        entered, unblock = threading.Event(), threading.Event()
+        loads = []
+        def fetcher(model_id, weights_dir):
+            entered.set()
+            if not unblock.wait(3):
+                raise RuntimeError("Test download was not unblocked")
+        def loader(model_id, weights_dir):
+            loads.append(model_id)
+            return FakeModel()
+        worker, _, _ = self.worker(fetcher=fetcher, loader=loader)
+        self.addCleanup(unblock.set)
+        worker.submit({"kind": "load", "generation": 1, "model_id": "old",
+                       "video": "old.mp4", "download": True})
+        self.assertTrue(entered.wait(2))
+        worker.submit({"kind": "load", "generation": 2, "model_id": "new",
+                       "video": "new.mp4"})
+        unblock.set()
+        self.event(worker, "frame", generation=2)
+        self.assertEqual(loads, ["new"])
+
+    def test_default_fetcher_reuses_verified_cache(self):
+        spec = {"asset_name": "model.pt"}
+        with patch("drone_models.catalog.get_model_spec", return_value=spec), \
+             patch("drone_models.weights.verify_weights", return_value=Path("model.pt")) as verify, \
+             patch("drone_models.weights.fetch_weights") as fetch:
+            self.assertEqual(_default_weights_fetcher("chosen", "cache"), Path("model.pt"))
+        verify.assert_called_once_with(spec, "cache")
+        fetch.assert_not_called()
+
+    def test_default_fetcher_repairs_only_explicit_corrupt_cache(self):
+        spec = {"asset_name": "model.pt"}
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "model.pt"
+            target.write_bytes(b"corrupt")
+            with patch("drone_models.catalog.get_model_spec", return_value=spec), \
+                 patch("drone_models.weights.verify_weights", side_effect=ModelError("corrupt")), \
+                 patch("drone_models.weights.fetch_weights", return_value=target) as fetch:
+                self.assertEqual(_default_weights_fetcher("chosen", directory), target)
+            fetch.assert_called_once_with(spec, directory, force=True)
+            self.assertEqual(target.read_bytes(), b"corrupt")
+
+    def test_default_fetcher_downloads_missing_cache_without_force(self):
+        spec = {"asset_name": "model.pt"}
+        with tempfile.TemporaryDirectory() as directory:
+            with patch("drone_models.catalog.get_model_spec", return_value=spec), \
+                 patch("drone_models.weights.verify_weights", side_effect=ModelError("missing")), \
+                 patch("drone_models.weights.fetch_weights") as fetch:
+                _default_weights_fetcher("chosen", directory)
+            fetch.assert_called_once_with(spec, directory, force=False)
 
 
 if __name__ == "__main__":

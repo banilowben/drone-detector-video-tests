@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "drone-detector-models"
-version = "0.2.0"
+version = "0.2.1"
 description = "Pinned, interchangeable pretrained RGB drone detectors"
 requires-python = ">=3.10,<3.13"
-dependencies = []
+dependencies = ["certifi>=2024.8.30"]
 
 [project.optional-dependencies]
 inference = [
