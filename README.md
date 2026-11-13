@@ -2,8 +2,8 @@
 
 Compare pretrained visual drone detectors on the same prerecorded footage.
 The intended application is an iPhone or ground camera watching the sky around
-a house. This repository currently collects interchangeable RGB detectors;
-it does not select an accuracy winner before labeled video testing.
+a house. The desktop viewer uses interchangeable RGB detectors; accuracy ranking still
+requires labeled video evaluation.
 
 ## Included models
 
@@ -42,6 +42,51 @@ The six `.pt` files are also preserved as assets of the repository's private
 Place downloaded assets in `models/weights/` and verify them with the same command.
 The built-in downloader uses the pinned public originals and needs no GitHub token.
 Checkpoint binaries, local videos and run outputs are excluded from Git history.
+
+## Watch a video with predicted boxes
+
+From the repository root, after installing the inference extra and fetching the models:
+
+```sh
+python -m drone_models viewer
+```
+
+Or launch directly from this source checkout:
+
+```sh
+python3 run_viewer.py
+```
+
+The desktop window shows the **untouched original video on the left** and
+**model-predicted bounding boxes on the right**. It starts paused with the first
+frame of `V_DRONE_040.mp4` and `sapoepsilon-yolo11s`.
+
+- Choose any of the six models and 15 included clips from the dropdowns. A switch
+  pauses playback and loads the new selection from its first frame.
+- Use **Open video…** to choose another local recording.
+- **Play/Pause**, **Next frame**, **Restart** and the timeline control playback.
+- **Show predicted boxes** toggles the right-hand overlay while preserving the
+  original frame. Boxes and confidence labels are predictions, not ground truth.
+- Adjust confidence, input size and device. Settings reprocess a paused frame;
+  larger inputs or models can make playback slower than the source frame rate.
+- Click a video panel to focus it; **Space** toggles playback and **Right arrow**
+  advances one frame. Text fields and dropdowns keep their normal key behavior.
+
+Optional starting selections:
+
+```sh
+python -m drone_models viewer --model iris-yolov8s --video videos/ground_to_air/V_DRONE_103.mp4
+python3 run_viewer.py --model marie-yolo11n-best --confidence 0.4 --device cpu
+```
+
+The default device is CPU. `auto` selects an available accelerator; `mps` and
+`cuda:0` can be selected explicitly on compatible machines. Model loading,
+decoding and inference run in a worker so the controls remain responsive.
+Missing/corrupt weights or unsupported videos produce an error in the window.
+
+The viewer needs a desktop Python installation with **Tkinter**. Check Tk support
+with `python3 -m tkinter`; Pillow is included in the inference dependencies. The
+viewer does not modify or save over input videos, and it does not play audio.
 
 ## Test videos
 

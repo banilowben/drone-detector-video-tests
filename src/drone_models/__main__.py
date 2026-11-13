@@ -6,6 +6,7 @@ from urllib.error import URLError
 
 from .catalog import ModelError, get_model_spec, load_catalog
 from .weights import fetch_weights, verify_weights
+from .viewer import configure_arguments
 
 
 def main(argv=None):
@@ -14,6 +15,7 @@ def main(argv=None):
     commands.add_parser("list", help="List the collected drone-trained models")
     inspect = commands.add_parser("inspect", help="Show pinned metadata for one model")
     inspect.add_argument("model_id")
+    configure_arguments(commands.add_parser("viewer", help="Watch original video beside live model predictions"))
     for name in ("fetch", "verify"):
         command = commands.add_parser(name)
         command.add_argument("model_ids", nargs="*")
@@ -24,6 +26,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         catalog = load_catalog()
+        if args.command == "viewer":
+            from .viewer import launch
+            return launch(args)
         if args.command == "list":
             for spec in catalog.values():
                 print(f"{spec['id']:24} {spec['architecture']:10} {spec['size_bytes']/1_000_000:7.2f} MB  {spec['license']}")
@@ -42,7 +47,7 @@ def main(argv=None):
                 path = verify_weights(spec, args.weights_dir)
             print(f"verified {spec['id']}: {path}", flush=True)
         return 0
-    except (ModelError, OSError, URLError) as error:
+    except (ValueError, OSError, URLError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
