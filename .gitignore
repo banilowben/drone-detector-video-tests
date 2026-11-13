@@ -233,3 +233,8 @@ runs/
 *.part
 .DS_Store
 .yolo-config/
+
+# Curated, redistributable test footage is tracked; personal footage stays local.
+!videos/ground_to_air/
+!videos/ground_to_air/*.mp4
+work/

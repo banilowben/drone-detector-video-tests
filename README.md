@@ -43,6 +43,15 @@ Place downloaded assets in `models/weights/` and verify them with the same comma
 The built-in downloader uses the pinned public originals and needs no GitHub token.
 Checkpoint binaries, local videos and run outputs are excluded from Git history.
 
+## Test videos
+
+The repository includes **15 ground-camera RGB drone clips** in
+[`videos/ground_to_air/`](videos/ground_to_air/), with the original bounding-box
+annotation files, a source/license record and checksums. The collection has five
+close, five medium and five distant examples: **4,656 frames, 155.2 seconds total,
+640×512 at 30 FPS**. These are distinct source clips, not necessarily independent
+flights. See the folder README and preview for selection details.
+
 ## Swap models in one place
 
 ```python
@@ -52,7 +61,7 @@ model = load_model("sapoepsilon-yolo11s")
 # Change only the ID above to select another collected detector.
 
 for result in model.predict(
-    source="videos/test.mp4",
+    source="videos/ground_to_air/V_DRONE_040.mp4",
     imgsz=640,
     conf=0.25,
     iou=0.5,

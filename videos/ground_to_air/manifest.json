@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "title": "15 ground-to-air RGB drone test clips",
+  "source_repository": "DroneDetectionThesis/Drone-detection-dataset",
+  "source_commit": "442d0c6750708cc221636f7a1fd31cbd8cb0aeb8",
+  "source_url": "https://github.com/DroneDetectionThesis/Drone-detection-dataset",
+  "license": "CC0-1.0",
+  "source_metadata_path": "Data/Video_dataset_description.xlsx",
+  "selection_note": "15 distinct existing source clips, balanced by the source distance categories. Independent flight IDs are not provided by the source.",
+  "clips": [
+    {
+      "id": "V_DRONE_001",
+      "distance_bin": "close",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_001.mp4",
+        "git_blob_sha": "08a75180c1daf4b383a8234f97a1d8bdf4ec9012",
+        "size": 144518,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_001.mp4",
+        "sha256": "9db5a800377c01db8369dfba808d400ca52cd393e0a32850e1d20a4861eaecbe",
+        "local_path": "V_DRONE_001.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 301,
+        "duration_seconds": 10.033333333333333
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_001_LABELS.mat",
+        "git_blob_sha": "668df09aacd709eb16e1fe29c456bd6bf2b8609c",
+        "size": 14180,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_001_LABELS.mat",
+        "sha256": "39598c0beded8754d5193f57306897dd9302a309c9e391c37ada23eb94646399",
+        "local_path": "annotations/V_DRONE_001_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_005",
+      "distance_bin": "close",
+      "drone_type": "F450, Hubsan H107D+",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_005.mp4",
+        "git_blob_sha": "fe2727b1b941d031f8c9b67c32afba45883bcb85",
+        "size": 171897,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_005.mp4",
+        "sha256": "77c872f4799892a17e6b31e30622e0728840a7f7b95111c3096368369dcda317",
+        "local_path": "V_DRONE_005.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 305,
+        "duration_seconds": 10.166666666666666
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_005_LABELS.mat",
+        "git_blob_sha": "4331e008768f30acd1856a8d90bf541c7c770649",
+        "size": 14796,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_005_LABELS.mat",
+        "sha256": "ce15d5ed1517c79f8f1c0e5c1b48d8752dd559c638a18b12e61892f1bd4b322b",
+        "local_path": "annotations/V_DRONE_005_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_040",
+      "distance_bin": "close",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_040.mp4",
+        "git_blob_sha": "da3e0c364e82f7ea6a4bd36466c412f918838b6c",
+        "size": 320677,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_040.mp4",
+        "sha256": "566a3c3431aa126ea192d6b6f2dd10806df367d4efba5659eab48da76c5e75ea",
+        "local_path": "V_DRONE_040.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 311,
+        "duration_seconds": 10.366666666666667
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_040_LABELS.mat",
+        "git_blob_sha": "e45766533d61b058811d4226ab94fe5b4d12d0ec",
+        "size": 14203,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_040_LABELS.mat",
+        "sha256": "954d3f38b073ff255d68b9715fb900c9c7b90e2e648292bf5728504bec0c247a",
+        "local_path": "annotations/V_DRONE_040_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_054",
+      "distance_bin": "close",
+      "drone_type": "Hubsan H107D+",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_054.mp4",
+        "git_blob_sha": "5ae877deec91e4bfdeffc32a2badd0e1002e4b3b",
+        "size": 260021,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_054.mp4",
+        "sha256": "375423e543076b96ff4b9882bd75be57635e5b43e47bcf3b898fcb7d0b56a2fb",
+        "local_path": "V_DRONE_054.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 301,
+        "duration_seconds": 10.033333333333333
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_054_LABELS.mat",
+        "git_blob_sha": "6a0b84312d3823aa9be13cfcd5d2d352cb4bffbb",
+        "size": 15228,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_054_LABELS.mat",
+        "sha256": "21f949e589e6a76f0ab3bfb034c91b2c4653cdcd350f99fa790544bc4ccdab1f",
+        "local_path": "annotations/V_DRONE_054_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_075",
+      "distance_bin": "close",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_075.mp4",
+        "git_blob_sha": "03aeb602fe8a15c07671f588e0dac2a2e1370553",
+        "size": 243668,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_075.mp4",
+        "sha256": "595dbbb79037cd1600cbc3ae1048984fabf9c4ec23678a04ae946efe369c37e8",
+        "local_path": "V_DRONE_075.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 315,
+        "duration_seconds": 10.5
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_075_LABELS.mat",
+        "git_blob_sha": "34db902c832336238092957d84c8ddd264ee31b0",
+        "size": 15561,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_075_LABELS.mat",
+        "sha256": "10bdb9cfa580c0b5a0af05b23f3eaca121f48f34a88cbefd14dac553a70d89b0",
+        "local_path": "annotations/V_DRONE_075_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_017",
+      "distance_bin": "medium",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_017.mp4",
+        "git_blob_sha": "dda5057de1baf4fac0a4595354ab11436c7fcb23",
+        "size": 210672,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_017.mp4",
+        "sha256": "7ea6d6467e005fff7d4e14818bd2c48a78915e9b869de9693550cb017e2f18c4",
+        "local_path": "V_DRONE_017.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 328,
+        "duration_seconds": 10.933333333333334
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_017_LABELS.mat",
+        "git_blob_sha": "5d0295b95559977a071c916efc0465611724c2ae",
+        "size": 15926,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_017_LABELS.mat",
+        "sha256": "60b7c1254591f29b7820dd994b0b059de7cf8638b8b3f076c6301f0e73f202bc",
+        "local_path": "annotations/V_DRONE_017_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_042",
+      "distance_bin": "medium",
+      "drone_type": "Hubsan H107D+",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_042.mp4",
+        "git_blob_sha": "2b6e2c16776a3584d1977412d27e7a0bc8b32c80",
+        "size": 123273,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_042.mp4",
+        "sha256": "5c6ae1a4da7074f7407d50e5e6e87213fda353699fb40505c63c0ed08e4519f3",
+        "local_path": "V_DRONE_042.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 303,
+        "duration_seconds": 10.1
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_042_LABELS.mat",
+        "git_blob_sha": "eee7885e681247b6a38ad45352d571cef3030945",
+        "size": 14754,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_042_LABELS.mat",
+        "sha256": "9b668015abe7398948b766d4f06c9a4248825a68a44fb6f8a24b429222b977d1",
+        "local_path": "annotations/V_DRONE_042_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_097",
+      "distance_bin": "medium",
+      "drone_type": "Hubsan H107D+",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_097.mp4",
+        "git_blob_sha": "cd2973f08bcc4d74dbf6b4dceef40b8bdfe4520e",
+        "size": 106288,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_097.mp4",
+        "sha256": "771cd9c9bd4529ab72e330666d75711f45a473c42cfe504f4785742c92de5d92",
+        "local_path": "V_DRONE_097.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 303,
+        "duration_seconds": 10.1
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_097_LABELS.mat",
+        "git_blob_sha": "659efdf592f413c7e95ec8066826743fe5fdafa8",
+        "size": 15318,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_097_LABELS.mat",
+        "sha256": "e46f725a892e3998977d479ee58b33d203435453cf939d08185d98ae92b232b1",
+        "local_path": "annotations/V_DRONE_097_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_103",
+      "distance_bin": "medium",
+      "drone_type": "Phantom 4 Pro",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_103.mp4",
+        "git_blob_sha": "a23f808d7b24a45b3d50655276dc6403b8777839",
+        "size": 237764,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_103.mp4",
+        "sha256": "35a98d9f6a2c8ccc20602e654003d6ee2f58974b867c500d4e242815929b3224",
+        "local_path": "V_DRONE_103.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 321,
+        "duration_seconds": 10.7
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_103_LABELS.mat",
+        "git_blob_sha": "229c76b60b30f878c3a89eb7e9802449aef4551c",
+        "size": 18110,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_103_LABELS.mat",
+        "sha256": "40ebbfbbfda163fa3dde99675e7591b9a426e954a23d5b89a354ec4af5d6392d",
+        "local_path": "annotations/V_DRONE_103_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_106",
+      "distance_bin": "medium",
+      "drone_type": "Phantom 4 Pro and F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_106.mp4",
+        "git_blob_sha": "42bc13186822c0294099909e705d88098a13063e",
+        "size": 265350,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_106.mp4",
+        "sha256": "6539982b5d06c3e6fd823c6e6f741156a324cd0a5d4d9d0642a4bf9dc481113f",
+        "local_path": "V_DRONE_106.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 304,
+        "duration_seconds": 10.133333333333333
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_106_LABELS.mat",
+        "git_blob_sha": "54fa19d62109914f8cbd7d10f3e1d73cf84ec1fd",
+        "size": 23938,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_106_LABELS.mat",
+        "sha256": "7290fbe302412d9e59ac8182af2c254340e433e58dbf7a302fc6a5d2e6db3d13",
+        "local_path": "annotations/V_DRONE_106_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_008",
+      "distance_bin": "distant",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_008.mp4",
+        "git_blob_sha": "388fbeec96aea16e11cf9d38b3dc7bba64c2be77",
+        "size": 76073,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_008.mp4",
+        "sha256": "e4045d9ce6d492a1e074d8f8edb95c58ccbd9370d6145fd82c3bd02bdb15cbfa",
+        "local_path": "V_DRONE_008.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 302,
+        "duration_seconds": 10.066666666666666
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_008_LABELS.mat",
+        "git_blob_sha": "4acfe4147f96e1f01c8f48148511de4527e4d1d7",
+        "size": 14322,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_008_LABELS.mat",
+        "sha256": "bab1e7f3278b12bf520e3b3641eb0a31426097df8f763510ee045febf8a85959",
+        "local_path": "annotations/V_DRONE_008_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_056",
+      "distance_bin": "distant",
+      "drone_type": "Hubsan H107D+",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_056.mp4",
+        "git_blob_sha": "19b1b4888d6d07d825487620a37d8c4d970f8060",
+        "size": 212168,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_056.mp4",
+        "sha256": "d11bef80bb5ffa78f0a2b0052baec49d35fa113df928f1824ec6d0d84478411e",
+        "local_path": "V_DRONE_056.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 305,
+        "duration_seconds": 10.166666666666666
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_056_LABELS.mat",
+        "git_blob_sha": "4a0acbee706c7fbaa2d39d51f85e1dfa8d7dd773",
+        "size": 15415,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_056_LABELS.mat",
+        "sha256": "b3fcf95c3ea6f84dc97392c0302497ad24a0c7df3c2a84c0f22df0f9e809cd0e",
+        "local_path": "annotations/V_DRONE_056_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_069",
+      "distance_bin": "distant",
+      "drone_type": "Phantom 4 Pro",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_069.mp4",
+        "git_blob_sha": "ab9c9fc7cedeffe5dd98aaad93a6830803b1921d",
+        "size": 215567,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_069.mp4",
+        "sha256": "a0c85a2fe5056351c0f6687cb7a0d2241fceefc624e7a4da157741a5a295426b",
+        "local_path": "V_DRONE_069.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 316,
+        "duration_seconds": 10.533333333333333
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_069_LABELS.mat",
+        "git_blob_sha": "46ac5cddf9fce34791d59c63188d324bbd4eb2c9",
+        "size": 17160,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_069_LABELS.mat",
+        "sha256": "02f0fcae5e87d0b3eb12e7d486c55fc5dc7869443e992b0c860ec5f293305311",
+        "local_path": "annotations/V_DRONE_069_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_089",
+      "distance_bin": "distant",
+      "drone_type": "F450",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_089.mp4",
+        "git_blob_sha": "2e1db570466f345815d10919c48ea97ed7b3adb8",
+        "size": 196304,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_089.mp4",
+        "sha256": "017bad0ae3a4dda0969c0fa9430b92d99e48daaa5f415e9dd933f11c7b7bf41c",
+        "local_path": "V_DRONE_089.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 325,
+        "duration_seconds": 10.833333333333334
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_089_LABELS.mat",
+        "git_blob_sha": "d3528a4063096ac0649856f72039f1e7b66a8311",
+        "size": 13751,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_089_LABELS.mat",
+        "sha256": "371197ebf9201038afbda910d11a8af02638201ffcb2e6bb05859df8f04cae6f",
+        "local_path": "annotations/V_DRONE_089_LABELS.mat"
+      }
+    },
+    {
+      "id": "V_DRONE_114",
+      "distance_bin": "distant",
+      "drone_type": "Phantom 4 Pro",
+      "video": {
+        "path": "Data/Video_V/V_DRONE_114.mp4",
+        "git_blob_sha": "063ac33434d7e19017bd58a7532fd283aba86302",
+        "size": 212606,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_114.mp4",
+        "sha256": "5a1a8eae700645db1c2bb27103a239fa63879ed28d0536ba720c76a224284368",
+        "local_path": "V_DRONE_114.mp4",
+        "width": 640,
+        "height": 512,
+        "fps": 30.0,
+        "frame_count": 316,
+        "duration_seconds": 10.533333333333333
+      },
+      "ground_truth": {
+        "path": "Data/Video_V/V_DRONE_114_LABELS.mat",
+        "git_blob_sha": "e74b1baf923b66d05898b3035ed329803775698b",
+        "size": 16734,
+        "url": "https://raw.githubusercontent.com/DroneDetectionThesis/Drone-detection-dataset/442d0c6750708cc221636f7a1fd31cbd8cb0aeb8/Data/Video_V/V_DRONE_114_LABELS.mat",
+        "sha256": "a8090018d7c4950057b8ecd5642df9aa78fa95a8965d823973f5ed879fd4279e",
+        "local_path": "annotations/V_DRONE_114_LABELS.mat"
+      }
+    }
+  ],
+  "ground_truth_format": "Original per-video MATLAB groundTruth MCOS .mat files; not converted or predicted labels.",
+  "verification": {
+    "files": "Original bytes checked against upstream Git blob hashes and recorded SHA-256.",
+    "video_decode": "Every frame decoded locally; no duplicate video hashes.",
+    "visual_review": "Midpoint frames inspected for all 15 clips; original video files have no added overlays."
+  }
+}
