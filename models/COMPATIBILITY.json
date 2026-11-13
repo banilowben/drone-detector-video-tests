@@ -1,0 +1,103 @@
+{
+  "purpose": "Load and synthetic-image compatibility checks only; not an accuracy benchmark.",
+  "versions": {
+    "ultralytics": "8.3.233",
+    "torch": "2.5.1",
+    "opencv-python": "4.10.0.84",
+    "numpy": "1.26.4"
+  },
+  "device": "cpu",
+  "models": [
+    {
+      "id": "sapoepsilon-yolo11s",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "drone"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.109
+    },
+    {
+      "id": "marie-yolo11n-best",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "drone"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.034
+    },
+    {
+      "id": "doguilmak-yolo11x",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "drone"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.269
+    },
+    {
+      "id": "iris-yolov8s",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "drone"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.056
+    },
+    {
+      "id": "tomsmail-yolov8n",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "quadcopter",
+        "1": "fixed-wing"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.039
+    },
+    {
+      "id": "greatkoko-yolo11n",
+      "status": "passed",
+      "task": "detect",
+      "classes": {
+        "0": "drone"
+      },
+      "synthetic_image_shape": [
+        320,
+        320,
+        3
+      ],
+      "detections_on_synthetic_image": 0,
+      "elapsed_seconds": 0.035
+    }
+  ]
+}

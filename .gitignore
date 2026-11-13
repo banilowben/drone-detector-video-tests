@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Drone testing: local checkpoints, footage and outputs
+models/weights/*
+!models/weights/.gitkeep
+videos/*
+!videos/.gitkeep
+runs/
+*.pt
+*.onnx
+*.mp4
+*.mov
+*.avi
+*.part
+.DS_Store
+.yolo-config/

@@ -1,0 +1,53 @@
+name: Collect verified pretrained models
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/drone_models/registry.json
+      - .github/workflows/collect-models.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-pretrained-models
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      GH_TOKEN: ${{ github.token }}
+      MODELS_TAG: pretrained-models-v1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Test registry and integrity checks
+        run: python3 -m unittest discover -s tests -v
+      - name: Fetch pinned checkpoints and verify all bytes
+        run: |
+          python3 -m drone_models fetch --all
+          python3 -m drone_models verify --all
+          cd models/weights
+          sha256sum -c ../SHA256SUMS
+      - name: Preserve the checkpoints in the private repository release
+        run: |
+          if gh release view "$MODELS_TAG" >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/existing-model-release"
+            gh release download "$MODELS_TAG" --pattern registry.json \
+              --dir "$RUNNER_TEMP/existing-model-release"
+            if ! cmp -s src/drone_models/registry.json "$RUNNER_TEMP/existing-model-release/registry.json"; then
+              echo "Registry changed. Choose a new MODELS_TAG to preserve the existing collection."
+              exit 1
+            fi
+          else
+            gh release create "$MODELS_TAG" --target "$GITHUB_SHA" \
+              --title "Pretrained drone detector checkpoints v1" \
+              --notes-file models/RELEASE_NOTES.md src/drone_models/registry.json
+          fi
+          gh release upload "$MODELS_TAG" models/weights/*.pt \
+            models/SHA256SUMS models/SOURCES.md src/drone_models/registry.json \
+            --clobber

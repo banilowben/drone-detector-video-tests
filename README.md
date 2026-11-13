@@ -1,2 +1,100 @@
-# drone-detector-video-tests
-Private workspace for testing drone detection on prerecorded video, with future evaluation of iPhone footage for home security.
+# Drone Detector Video Tests
+
+Compare pretrained visual drone detectors on the same prerecorded footage.
+The intended application is an iPhone or ground camera watching the sky around
+a house. This repository currently collects interchangeable RGB detectors;
+it does not select an accuracy winner before labeled video testing.
+
+## Included models
+
+| Model ID | Architecture | Weight size | Publisher-listed license |
+| --- | --- | ---: | --- |
+| `sapoepsilon-yolo11s` | YOLO11s | 19.16 MB | Apache-2.0 |
+| `marie-yolo11n-best` | YOLO11n | 5.47 MB | AGPL-3.0 |
+| `doguilmak-yolo11x` | YOLO11x | 114.38 MB | MIT |
+| `iris-yolov8s` | YOLOv8s | 22.50 MB | CC-BY-NC-4.0; noncommercial |
+| `tomsmail-yolov8n` | YOLOv8n | 12.35 MB | CC-BY-4.0 |
+| `greatkoko-yolo11n` | YOLO11n | 5.47 MB | AGPL-3.0 |
+
+These are six different trained checkpoints. Some share an architecture or
+overlapping training data. All files are pinned to an immutable source commit
+and checked with SHA-256 and byte counts. See [model sources](models/SOURCES.md)
+for attribution, training data, label mapping and limitations.
+
+## Setup
+
+Use Python 3.10–3.12. From a clone of this private repository:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[inference]'
+python -m drone_models list
+python -m drone_models fetch --all
+python -m drone_models verify --all
+```
+
+For catalog/downloader use without loading neural networks, `pip install -e .`
+needs no inference dependencies. Listing the catalog never downloads weights.
+
+The six `.pt` files are also preserved as assets of the repository's private
+[pretrained-models-v1 release](https://github.com/banilowben/drone-detector-video-tests/releases/tag/pretrained-models-v1).
+Place downloaded assets in `models/weights/` and verify them with the same command.
+The built-in downloader uses the pinned public originals and needs no GitHub token.
+Checkpoint binaries, local videos and run outputs are excluded from Git history.
+
+## Swap models in one place
+
+```python
+from drone_models import load_model
+
+model = load_model("sapoepsilon-yolo11s")
+# Change only the ID above to select another collected detector.
+
+for result in model.predict(
+    source="videos/test.mp4",
+    imgsz=640,
+    conf=0.25,
+    iou=0.5,
+    device="cpu",
+    rect=False,
+    stream=True,
+    save=True,
+):
+    pass  # Consume the generator to process the whole video.
+```
+
+The loader verifies the checkpoint's hash, detection task and expected drone
+classes. Missing weights produce a fetch instruction; loading does not silently
+substitute a generic pretrained COCO detector. Tom Smail's two source classes
+(`quadcopter`, `fixed-wing`) both represent drones; inspect the returned class
+metadata when converting detections to common comparison results.
+
+## Verification and comparison
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+[COMPATIBILITY.json](models/COMPATIBILITY.json) records the actual installed
+package versions and six successful CPU load/synthetic-image prediction checks.
+Those checks establish compatibility, not detection accuracy or representative
+speed. No prerecorded footage has been benchmarked yet.
+
+For the later video comparison, hold video frames, image size, device and
+thresholds constant. Use ground-truth annotations to measure misses and false
+positives; raw detection counts and confidence scores do not determine the best
+model. Include birds and empty sky as well as drone clips.
+
+## Reproducing the weight release
+
+The `Collect verified pretrained models` GitHub Actions workflow tests the
+integrity code, fetches all pinned checkpoints, checks `models/SHA256SUMS`, and
+uploads the verified files as private repository release assets. It runs when
+the catalog or collection workflow changes and can be launched manually.
+Catalog updates must use a new release tag; the workflow refuses to overwrite
+an existing collection with a different registry.
+
+Publisher-listed weight licenses, source dataset terms, and Ultralytics runtime
+licensing are documented separately. This repository does not relicense the
+third-party weights.
